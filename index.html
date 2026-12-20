@@ -869,7 +869,7 @@ function vStaTime(){
   if(inP(g.start)){const k=bucketKey(g.start);(S[k]=S[k]||{})[g.sp||'']=(S[k][g.sp||'']||0)+1;ns++}
   for(const e of g.events){const v=num(e.g);if(v&&inP(e.d)){const k=bucketKey(e.d);(H[k]=H[k]||{})[g.sp||'']=(H[k][g.sp||'']||0)+v;hs+=v}}
   const ce=g.events.find(e=>evType(e)==='contam');if(ce?inP(ce.d):(g.status==='Kontaminiert'&&inP(g.start)))nc++;
-  for(const m of g.mat||[])if(inP(m.d))cs+=num(m.cost)||0;if(inP(g.start))cs+=num(g.cost)||0;
+  for(const m of g.mat||[])if(inP(m.d))cs+=mCost(m);if(inP(g.start))cs+=num(g.cost)||0;
  }
  const ctl=`<div class="calbar stctl"><div class="seg" role="group"><button type="button" data-act="stg" data-v="m" aria-pressed="${stGran==='m'}">${t('months')}</button><button type="button" data-act="stg" data-v="y" aria-pressed="${stGran==='y'}">${t('years')}</button></div>
  ${stGran==='m'?`<button type="button" class="nav" data-act="stY" data-s="-1" aria-label="${t('prevY')}">‹</button><h2>${stY}</h2><button type="button" class="nav" data-act="stY" data-s="1" aria-label="${t('nextY')}">›</button>`:''}</div>`;
@@ -895,7 +895,8 @@ function vStaAll(){
 /* ---------- Helpers: cost, harvest, BE ---------- */
 const money=v=>v==null||!isFinite(v)?'—':new Intl.NumberFormat(LANG==='en'?'en-IE':LANG,{style:'currency',currency:'EUR'}).format(v);
 const gHarv=g=>g.events.reduce((a,e)=>a+(num(e.g)||0),0);
-const gCost=g=>(g.mat||[]).reduce((a,m)=>a+(num(m.cost)||0),0)+(num(g.cost)||0);
+const mCost=m=>{const c=num(m.cost);if(c)return c;const it=D.stock.find(x=>x.id===m.item);return(num(m.amt)||0)*(num(it?.price)||0)};
+const gCost=g=>(g.mat||[]).reduce((a,m)=>a+mCost(m),0)+(num(g.cost)||0);
 const gBE=g=>g.dry>0&&gHarv(g)>0?gHarv(g)/g.dry*100:null;
 const pct=v=>v==null?'—':`${nf(v)} %`;
 async function copyText(s,btn){const o=btn?.textContent;try{await navigator.clipboard.writeText(s);if(btn){btn.textContent=t('copied');setTimeout(()=>btn.textContent=o,2000)}}catch(e){const ta=document.createElement('textarea');ta.value=s;ta.rows=4;ta.readOnly=true;btn?.after(ta);ta.select()}}
@@ -1112,7 +1113,7 @@ function growFields(g,isNew){
   sel('gT',t('status'),ST.map(s=>[s,stL(s)]),g.status)+
   fld('gDry',t('dryW'),g.dry?fmt(g.dry):'','text',`inputmode="decimal" placeholder="${esc(t('dryPh'))}"`)+
   fld('gCost',t('extraCost'),g.cost?fmt(g.cost):'','text',`inputmode="decimal" placeholder="${esc(t('extraCostPh'))}"`)+
-  (isNew?matBlock('gMats'):'')+
+  matBlock('gMats')+
   area('gO',t('notes'),g.notes,3,t('notesPh'));
 }
 function growPreview(){
@@ -1122,7 +1123,7 @@ function growPreview(){
 }
 function growSave(g){
  const o={name:baseName(val('gS'),val('gR'))||g?.name||'',sp:val('gS'),strain:val('gStr'),start:val('gD'),recipe:val('gR'),status:val('gT'),notes:val('gO'),dry:num(val('gDry')),cost:num(val('gCost'))};
- if(!g){const id=uid(),mats=applyMats(readMats('gMats'),o.start);D.grows.push({id,events:[],mat:mats,...o});openG.add(id);saveOG()}else Object.assign(g,o);
+ if(!g){const id=uid(),mats=applyMats(readMats('gMats'),o.start);D.grows.push({id,events:[],mat:mats,...o});openG.add(id);saveOG()}else{Object.assign(g,o);const nm=applyMats(readMats('gMats'),o.start||today());if(nm.length)g.mat=(g.mat||[]).concat(nm)}
 }
 function editG(g){
  openDlg(t('editGt'),growFields(g,false),()=>growSave(g),()=>{D.grows=D.grows.filter(x=>x!==g);return t('growDeleted')});
