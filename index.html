@@ -549,7 +549,7 @@ const seed=()=>({v:2,recipes:[
  R('Roggen','Körnerbrut',[],'3–4 mal waschen, bis das Wasser klar ist.\nÜber Nacht einweichen.\nEin paar Minuten köcheln, bis die Körner etwas weich sind (bevor sie platzen).'),
  R('Vollkornreis','Körnerbrut',[[2,'kg','Vollkornreis']],'2 kg pro Eimer ist top.'),
  R('Coco-Bulk','Bulk-Substrat',[[4,'Teile','Wasser (Gewicht)'],[1,'Teil','Coco Coir (Gewicht)']],'4:1 Wasser:Coco nach Gewicht.\nRuhig etwas Vermiculite dazugeben.'),
- R('Masters Mix (Pellets)','Bulk-Substrat',[[400,'g','Pellets'],[600,'g','Wasser']],'Block 2,5 kg: 1 kg Pellets + 1,5 kg Wasser.'),
+ R('Masters Mix (Pellets)','Bulk-Substrat',[[400,'g','Masters Mix (Pellets)'],[600,'g','Wasser']],'Block 2,5 kg: 1 kg Pellets + 1,5 kg Wasser.'),
  R('Strohpellets','Bulk-Substrat',[[1.8,'kg','Strohpellets, trocken'],[4.14,'kg','Wasser']],'Verhältnis 1 : 2,3 Pellets : Wasser (2,3 noch testen).\nCa. 1,8 kg trockene Pellets für einen 15-L-Eimer.'),
  R('BRF','Bulk-Substrat',[[2,'Teile','Vermiculite'],[1,'Teil','Wasser'],[1,'Teil','Brown Rice Flour']],''),
  R('Agar (Kartoffel)','Agar',[[2,'g','Corn Syrup'],[4,'g','Agar Agar'],[6,'g','Kartoffelflocken'],[200,'ml','Wasser']],''),
@@ -615,6 +615,7 @@ const migrate=()=>{
   D.v=8;
  }
  if(D.v<9){D.strains=D.strains||[];D.stock=D.stock||[];D.v=9}
+ if(D.v<10){const MM='Masters Mix (Pellets)';for(const r of D.recipes)if(r.title===MM)r.ings.forEach(i=>{if(i.n==='Pellets')i.n=MM});for(const st of D.stock)if(st.name==='Pellets'&&(st.keys||[]).includes('Pellets')){st.name=MM;st.keys=[MM]}D.v=10}
 };
 
 let ok=true,D;
@@ -653,7 +654,7 @@ function vRez(q){
  if(q&&!list.length)return h+`<p class="empty">${t('nothing')}</p>`;
  h+=`<div class="acc">`;
  for(const c of cats){
-  const rs=list.filter(r=>(r.cat||'Sonstiges')===c);
+  const rs=list.filter(r=>(r.cat||'Sonstiges')===c).sort((a,b)=>tr(a.title).localeCompare(tr(b.title),LANG));
   if(q&&!rs.length)continue;
   const open=q?true:openC.has(c),i=allCats().indexOf(c);
   h+=`<section class="cat${open?' open':''}"><button class="cbtn" data-act="cat" data-c="${esc(c)}" aria-expanded="${open}" aria-controls="cp-${i}" id="cb-${i}"><span class="cn">${esc(catL(c))}</span><span class="cc">${t('recipes',rs.length)}</span>${chev}</button>
@@ -669,7 +670,7 @@ function card(r){
 }
 
 function vArt(q){
- const list=D.species.filter(s=>match(s,q));
+ const list=D.species.filter(s=>match(s,q)).sort((a,b)=>tr(a.name).localeCompare(tr(b.name),LANG));
  const allO=list.length&&list.every(s=>openS.has(s.id));
  let h=`<div class="bar"><p>${t('artTip')}</p><div class="row">${list.length?`<button class="btn alt" data-act="toggleAllS">${allO?t('collapseAll'):t('expandAll')}</button>`:''}<button class="btn" data-act="newS">${t('newSpecies')}</button></div></div>`;
  if(!list.length)return h+`<p class="empty">${t('nothing')}</p>`;
@@ -915,10 +916,11 @@ function prefillMats(box,rid){
  const rows=r.ings.map(i=>{const s=stockFor(i.n);if(!s)return null;return{item:s.id,amt:conv(i.a,i.u,s.unit)}}).filter(Boolean);
  const ts=stockFor(r.title);if(ts&&!rows.some(x=>x.item===ts.id))rows.unshift({item:ts.id,amt:null});
  el.innerHTML=rows.map(mrow).join('');
- dryLink(box,'mat');
+ dryLink(box,$((dryIds[box]||[])[0])?.dataset.man==='1'?'dry':'mat');
 }
 const dryIds={gMats:['gDry','gR'],eMats:['eDry','eSub']};
-function subRow(box){const [,rs]=dryIds[box]||[];const r=D.recipes.find(x=>x.id===val(rs));const st=r&&stockFor(r.title);if(!st)return null;return [...($(box)?.querySelectorAll('.mrow')||[])].find(x=>x.querySelector('.mi').value===st.id)||null}
+function subItem(rid){const r=D.recipes.find(x=>x.id===rid);if(!r)return null;const ti=stockFor(r.title);if(ti)return ti;const dr=(r.ings||[]).filter(i=>!/^wasser|^water/i.test(i.n));return dr.length===1?stockFor(dr[0].n):null}
+function subRow(box){const [,rs]=dryIds[box]||[];const st=subItem(val(rs));if(!st)return null;return [...($(box)?.querySelectorAll('.mrow')||[])].find(x=>x.querySelector('.mi').value===st.id)||null}
 function dryLink(box,from){
  const [did]=dryIds[box]||[];const dry=$(did),row=subRow(box);if(!dry||!row)return;
  const ma=row.querySelector('.ma'),st=D.stock.find(x=>x.id===row.querySelector('.mi').value);if(!st)return;
