@@ -908,15 +908,38 @@ function conv(a,from,to){if(a==null)return null;if(from===to)return a;const f={g
 const mNorm=x=>(x||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/,.*$/,'').replace(/\s+/g,' ').trim();
 const stockFor=name=>{const n=mNorm(name);if(!n)return null;const raw=(name||'').toLowerCase();
  return D.stock.find(s=>mNorm(s.name)===n||(s.keys||[]).some(k=>k.toLowerCase()===raw))||D.stock.find(s=>{const sn=mNorm(s.name);if(!sn)return false;const[a,b]=sn.length<n.length?[sn,n]:[n,sn];return a.length>=4&&b.includes(a)})||null};
-function mrow(m){return `<div class="mrow"><select class="mi" aria-label="${t('material')}"><option value="">—</option>${D.stock.map(s=>`<option value="${s.id}"${s.id===m.item?' selected':''}>${esc(tr(s.name))}</option>`).join('')}</select><input class="ma" inputmode="decimal" aria-label="${t('amount')}" placeholder="${t('amount')}" value="${m.amt!=null?esc(fmt(m.amt)):''}"><span class="mu">${esc(uL(D.stock.find(s=>s.id===m.item)?.unit||''))}</span><button type="button" data-act="rmM" aria-label="${t('remove')}">×</button></div>`}
-function matBlock(id){return `<div class="f"><span class="lbl">${t('matUse')}</span><p class="note">${D.stock.length?t('matHint'):t('matNoStock')}</p><div id="${id}"></div>${D.stock.length?`<button type="button" class="lnk" data-act="addM" data-box="${id}">${t('addMat')}</button>`:''}</div>`}
+function mrow(m){return `<div class="mrow"${m.id?` data-mid="${m.id}"`:''}><select class="mi" aria-label="${t('material')}"><option value="">—</option>${D.stock.map(s=>`<option value="${s.id}"${s.id===m.item?' selected':''}>${esc(tr(s.name))}</option>`).join('')}</select><input class="ma" inputmode="decimal" aria-label="${t('amount')}" placeholder="${t('amount')}" value="${m.amt!=null?esc(fmt(m.amt)):''}"${m.id?' data-man="1"':''}><span class="mu">${esc(uL(D.stock.find(s=>s.id===m.item)?.unit||''))}</span><button type="button" data-act="rmM" aria-label="${t('remove')}">×</button></div>`}
+function matBlock(id,rows){return `<div class="f"><span class="lbl">${t('matUse')}</span><p class="note">${D.stock.length?t('matHint'):t('matNoStock')}</p><div id="${id}">${(rows||[]).map(mrow).join('')}</div>${D.stock.length?`<button type="button" class="lnk" data-act="addM" data-box="${id}">${t('addMat')}</button>`:''}</div>`}
 function prefillMats(box,rid){
  const r=D.recipes.find(x=>x.id===rid),el=$(box);if(!el||!r)return;
  const rows=r.ings.map(i=>{const s=stockFor(i.n);if(!s)return null;return{item:s.id,amt:conv(i.a,i.u,s.unit)}}).filter(Boolean);
  const ts=stockFor(r.title);if(ts&&!rows.some(x=>x.item===ts.id))rows.unshift({item:ts.id,amt:null});
  el.innerHTML=rows.map(mrow).join('');
+ dryLink(box,'mat');
 }
+const dryIds={gMats:['gDry','gR'],eMats:['eDry','eSub']};
+function subRow(box){const [,rs]=dryIds[box]||[];const r=D.recipes.find(x=>x.id===val(rs));const st=r&&stockFor(r.title);if(!st)return null;return [...($(box)?.querySelectorAll('.mrow')||[])].find(x=>x.querySelector('.mi').value===st.id)||null}
+function dryLink(box,from){
+ const [did]=dryIds[box]||[];const dry=$(did),row=subRow(box);if(!dry||!row)return;
+ const ma=row.querySelector('.ma'),st=D.stock.find(x=>x.id===row.querySelector('.mi').value);if(!st)return;
+ if(from==='dry'){if(ma.dataset.man==='1')return;const v=conv(num(dry.value),'g',st.unit);ma.value=v!=null&&num(dry.value)?fmt(v):'';ma.classList.remove('miss')}
+ else{if(dry.dataset.man==='1')return;const v=conv(num(ma.value),st.unit,'g');if(v!=null&&num(ma.value))dry.value=fmt(v)}
+}
+document.addEventListener('input',ev=>{const tg=ev.target;if(!tg.closest('#dlg'))return;
+ if(tg.id==='gDry'||tg.id==='eDry'){tg.dataset.man='1';dryLink(tg.id==='gDry'?'gMats':'eMats','dry');return}
+ if(tg.classList.contains('ma')){tg.dataset.man='1';const box=tg.closest('#gMats,#eMats');if(box&&subRow(box.id)===tg.closest('.mrow'))dryLink(box.id,'mat')}
+});
 const matMiss=box=>{const r=[...($(box)?.querySelectorAll('.mrow')||[])].find(x=>x.querySelector('.mi').value&&!(num(x.querySelector('.ma').value)>0));if(r){const i=r.querySelector('.ma');i.classList.add('miss');i.focus();return true}return false};
+const matsOf=(g,e)=>(g?.mat||[]).filter(m=>e?(m.ev===e.id||(!m.ev&&evType(e)==='transfer'&&m.d===e.d&&m.d!==g.start)):(m.ev==='grow'||(!m.ev&&m.d===g.start)));
+function syncMats(gOld,gNew,e,box,d){
+ const old=gOld?matsOf(gOld,e):[];const rows=[...($(box)?.querySelectorAll('.mrow')||[])].map(x=>({mid:x.dataset.mid||'',item:x.querySelector('.mi').value,amt:num(x.querySelector('.ma').value)})).filter(r=>r.item&&r.amt>0);
+ const kept=new Set();
+ for(const o of old){const r=rows.find(x=>x.mid===o.id);
+  if(r&&r.item===o.item&&r.amt===o.amt&&gOld===gNew){kept.add(r);continue}
+  const st=D.stock.find(x=>x.id===o.item);if(st)st.qty=(num(st.qty)||0)+(num(o.amt)||0);gOld.mat=gOld.mat.filter(x=>x!==o)}
+ const nm=applyMats(rows.filter(r=>!kept.has(r)),d).map(m=>({...m,ev:e?e.id:'grow'}));
+ if(nm.length)gNew.mat=(gNew.mat||[]).concat(nm);
+}
 const readMats=box=>[...($(box)?.querySelectorAll('.mrow')||[])].map(x=>({item:x.querySelector('.mi').value,amt:num(x.querySelector('.ma').value)})).filter(m=>m.item&&m.amt>0);
 function applyMats(ms,d){return ms.map(m=>{const s=D.stock.find(x=>x.id===m.item);if(!s)return null;s.qty=(num(s.qty)||0)-m.amt;return{id:uid(),item:m.item,amt:m.amt,cost:m.amt*(num(s.price)||0),d}}).filter(Boolean)}
 const lowStock=()=>D.stock.filter(s=>num(s.min)>0&&(num(s.qty)||0)<=num(s.min));
@@ -1120,7 +1143,7 @@ function growFields(g,isNew){
   sel('gT',t('status'),ST.map(s=>[s,stL(s)]),g.status)+
   fld('gDry',t('dryW'),g.dry?fmt(g.dry):'','text',`inputmode="decimal" placeholder="${esc(t('dryPh'))}"`)+
   fld('gCost',t('extraCost'),g.cost?fmt(g.cost):'','text',`inputmode="decimal" placeholder="${esc(t('extraCostPh'))}"`)+
-  matBlock('gMats')+
+  matBlock('gMats',isNew?[]:matsOf(g,null))+
   area('gO',t('notes'),g.notes,3,t('notesPh'));
 }
 function growPreview(){
@@ -1131,7 +1154,7 @@ function growPreview(){
 function growSave(g){
  if(matMiss('gMats'))return false;
  const o={name:baseName(val('gS'),val('gR'))||g?.name||'',sp:val('gS'),strain:val('gStr'),start:val('gD'),recipe:val('gR'),status:val('gT'),notes:val('gO'),dry:num(val('gDry')),cost:num(val('gCost'))};
- if(!g){const id=uid(),mats=applyMats(readMats('gMats'),o.start);D.grows.push({id,events:[],mat:mats,...o});openG.add(id);saveOG()}else{Object.assign(g,o);const nm=applyMats(readMats('gMats'),o.start||today());if(nm.length)g.mat=(g.mat||[]).concat(nm)}
+ if(!g){const id=uid(),mats=applyMats(readMats('gMats'),o.start).map(m=>({...m,ev:'grow'}));D.grows.push({id,events:[],mat:mats,...o});openG.add(id);saveOG()}else{const og=matsOf(g,null);og.forEach(m=>{if(!m.ev)m.ev='grow'});Object.assign(g,o);syncMats(g,g,null,'gMats',o.start||today())}
 }
 function editG(g){
  openDlg(t('editGt'),growFields(g,false),()=>growSave(g),()=>{D.grows=D.grows.filter(x=>x!==g);return t('growDeleted')});
@@ -1147,7 +1170,7 @@ function entryFields(e,gid,date,cp){
  const pre=gid||(D.grows.length===1?D.grows[0].id:'');const g0=byId(D.grows,pre);
  return sel('eG',t('grow'),[['','—'],...gl],pre)+
   `<div class="f"><span class="lbl">${t('type')}</span><div class="chips">${EVT.map(k=>`<label class="tchip"><input type="radio" name="ety" value="${k}" ${k===ty0?'checked':''}>${ico(k)}<span>${evL(k)}</span></label>`).join('')}</div></div>`+
-  `<div id="subWrap" ${ty0==='transfer'?'':'hidden'}>${sel('eSub',t('transferTo'),[['','—'],...subOpts(e?.sub)],e?.sub||'')}${fld('eDry',t('dryW'),g0?.dry?fmt(g0.dry):'','text',`inputmode="decimal" placeholder="${esc(t('dryPh'))}"`)}${e&&!cp?'':matBlock('eMats')}</div>`+
+  `<div id="subWrap" ${ty0==='transfer'?'':'hidden'}>${sel('eSub',t('transferTo'),[['','—'],...subOpts(e?.sub)],e?.sub||'')}${fld('eDry',t('dryW'),g0?.dry?fmt(g0.dry):'','text',`inputmode="decimal" placeholder="${esc(t('dryPh'))}"`)}${matBlock('eMats',e&&!cp?matsOf(byId(D.grows,gid),e):[])}</div>`+
   fld('eD',t('date'),e?.d||date||today(),'date')+
   fld('eGr',t('harvestA'),e?.g==null||e.g===''?'':fmt(num(e.g)),'text','inputmode="decimal"')+
   area('eT',t('entryA'),e?.t&&e.t!=='Ernte'?tr(e.t):'',2,t('entryPh'))+
@@ -1161,8 +1184,11 @@ function entrySave(e,g0){
  if(gr&&ty==='note')ty='harvest';
  const o={d:val('eD')||today(),type:ty,t:e&&tx===tr(e.t)?e.t:tx,g:gr,imgs:dImgs,sub:ty==='transfer'?val('eSub'):''};
  const g2=byId(D.grows,gid2);
- if(ty==='transfer'){const dw=num(val('eDry'));if(dw)g2.dry=dw;if(!e){g2.mat=(g2.mat||[]).concat(applyMats(readMats('eMats'),o.d))}}
- if(!e){g2.events.push({id:uid(),...o});applyStatus(g2,ty)}
+ if(e)matsOf(g0,e).forEach(m=>{m.ev=e.id});
+ const nid=e?e.id:uid();
+ if(ty==='transfer'){const dw=num(val('eDry'));if(dw)g2.dry=dw;syncMats(e?g0:null,g2,{id:nid},'eMats',o.d)}
+ else if(e)syncMats(g0,g0,{id:nid},'noMats',o.d);
+ if(!e){g2.events.push({id:nid,...o});applyStatus(g2,ty)}
  else{if(ty!==ty0)applyStatus(g2,ty);Object.assign(e,o);if(g2!==g0){g0.events=g0.events.filter(x=>x!==e);g2.events.push(e)}}
  openG.add(gid2);saveOG();
 }
