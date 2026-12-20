@@ -165,7 +165,7 @@ textarea{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);bor
 .tchip:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 .ev .ic,.legend .ic,.dic .ic,.dayd .ic{stroke:var(--c)}
-.ic-start{--c:light-dark(#2a5f9e,#79a8e0)}.ic-transfer{--c:light-dark(#8a5214,#d6a35a)}.ic-pins{--c:light-dark(#4f7a12,#9cc45a)}.ic-harvest{--c:var(--acc)}.ic-contam{--c:var(--warn)}.ic-note{--c:var(--mute)}.ma.miss{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}.ic-agar{--c:light-dark(#2d7d9a,#7cc4dc)}.ic-lc{--c:light-dark(#a87400,#e0b84a)}.ic-shake{--c:light-dark(#a33b74,#e07ab0)}.ic-fruit{--c:light-dark(#6a3f9a,#b08ae0)}.ic-copy{--c:var(--mute)}.ebs{display:flex;gap:0}.ic-photo{--c:light-dark(#0e6f73,#5cc0c0)}
+.ic-start{--c:light-dark(#2a5f9e,#79a8e0)}.ic-transfer{--c:light-dark(#8a5214,#d6a35a)}.ic-pins{--c:light-dark(#4f7a12,#9cc45a)}.ic-harvest{--c:var(--acc)}.ic-contam{--c:var(--warn)}.ic-note{--c:var(--mute)}.finseg{margin:0 0 12px}.ma.miss{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}.ic-agar{--c:light-dark(#2d7d9a,#7cc4dc)}.ic-lc{--c:light-dark(#a87400,#e0b84a)}.ic-shake{--c:light-dark(#a33b74,#e07ab0)}.ic-fruit{--c:light-dark(#6a3f9a,#b08ae0)}.ic-copy{--c:var(--mute)}.ebs{display:flex;gap:0}.ic-photo{--c:light-dark(#0e6f73,#5cc0c0)}
 .evl{font-weight:600}
 .eb{background:none;border:0;color:var(--mute);width:40px;height:40px;display:grid;place-items:center;border-radius:8px}
 .eb .ic{stroke:currentColor}
@@ -416,9 +416,9 @@ fr:{app:'Mycothèque',sub:'Recettes, espèces et journal de culture au même end
  stat:{Angeimpft:'Inoculé',Durchwachsen:'Colonisé',Fruchtet:'En fructification',Geerntet:'Récolté',Kontaminiert:'Contaminé',Abgeschlossen:'Terminé'}}
 };
 /* Built-in content: German original -> [English, French]. User-written text is shown as typed. */
-Object.assign(I18N.de,{axMonth:'Monat',axYear:'Jahr',axCount:'Anzahl Durchgänge',tStat:'Statistik',statTip:'Auswertung deiner Durchgänge und Ernten.',period:'Zeitraum',total:'Gesamt',months:'Monate',years:'Jahre',prevY:'Vorheriges Jahr',nextY:'Nächstes Jahr',started:'Angesetzt',harvest:'Ernte',contaminated:'Kontaminiert',harvestPerM:'Ernte pro Monat',harvestPerY:'Ernte pro Jahr',startedPerM:'Angesetzte Durchgänge pro Monat',startedPerY:'Angesetzte Durchgänge pro Jahr',bySpecies:'Nach Pilzart',bySub:'Nach Substrat (zuletzt umgesetzt auf)',grows:'Durchgänge',avg:'Ø Ernte',contRate:'Kontaminationsrate',noStats:'Noch keine Daten. Leg im Zuchttagebuch Durchgänge an und trag Ernten ein, dann erscheinen hier die Auswertungen.',noSpecies:'Ohne Pilzart',none:'Ohne Substrat',noneInPeriod:'In diesem Zeitraum gibt es noch nichts.',avgNote:'Ø Ernte: Durchschnitt pro Durchgang mit mindestens einer Ernte. Ernten zählen in dem Monat, in dem geerntet wurde, angesetzte Durchgänge nach Startdatum.',addT:'Eintragen',modeNew:'Neuer Durchgang',modeCont:'Durchgang weiterführen',transferTo:'Umgesetzt auf',addEntryShort:'+ Eintrag',newE:'Neuer Eintrag',editEt:'Eintrag bearbeiten',copyE:'Eintrag kopieren',grow:'Durchgang',photosL:'Fotos',addOn:d=>'+ Eintrag am '+d,pickDay:'Tippe auf einen Tag, um die Einträge zu sehen oder einen neuen hinzuzufügen.',list:'Liste',cal:'Kalender',allGrows:'Alle Durchgänge',type:'Art des Eintrags',addPhoto:'Foto',photos:'Foto ansehen',today:'Heute',prevM:'Vorheriger Monat',nextM:'Nächster Monat',noEvents:'An diesem Tag ist nichts eingetragen.',photoDel:'Foto löschen',photoDelSure:'Wirklich löschen?',close:'Schließen',inclPhotos:'Fotos einschließen (Backup wird größer)',imgFail:'Fotos können hier gerade nicht dauerhaft gespeichert werden.',imgBusy:'Foto wird verarbeitet …',evt:{start:'Start',transfer:'Umgesetzt',agar:'Agar',lc:'Flüssigkultur',shake:'Schütteln',fruit:'Fruchtung eingeleitet',pins:'Pins',harvest:'Ernte',contam:'Kontamination',note:'Notiz',photo:'Foto'}});
-Object.assign(I18N.en,{axMonth:'Month',axYear:'Year',axCount:'Number of grows',tStat:'Statistics',statTip:'Analysis of your grows and harvests.',period:'Over time',total:'Totals',months:'Months',years:'Years',prevY:'Previous year',nextY:'Next year',started:'Started',harvest:'Harvest',contaminated:'Contaminated',harvestPerM:'Harvest per month',harvestPerY:'Harvest per year',startedPerM:'Grows started per month',startedPerY:'Grows started per year',bySpecies:'By species',bySub:'By substrate (last transferred to)',grows:'Grows',avg:'Avg. harvest',contRate:'Contamination rate',noStats:'No data yet. Start grows in the grow log and record harvests, and your statistics will appear here.',noSpecies:'No species',none:'No substrate',noneInPeriod:'Nothing in this period yet.',avgNote:'Avg. harvest: average per grow with at least one harvest. Harvests count in the month they were picked; started grows count by start date.',addT:'Add',modeNew:'New grow',modeCont:'Continue a grow',transferTo:'Transferred to',addEntryShort:'+ Entry',newE:'New entry',editEt:'Edit entry',copyE:'Copy entry',grow:'Grow',photosL:'Photos',addOn:d=>'+ Entry on '+d,pickDay:'Tap a day to see its entries or add a new one.',list:'List',cal:'Calendar',allGrows:'All grows',type:'Entry type',addPhoto:'Photo',photos:'View photo',today:'Today',prevM:'Previous month',nextM:'Next month',noEvents:'Nothing logged on this day.',photoDel:'Delete photo',photoDelSure:'Really delete?',close:'Close',inclPhotos:'Include photos (backup gets bigger)',imgFail:'Photos can’t be stored permanently here right now.',imgBusy:'Processing photo …',evt:{start:'Start',transfer:'Transferred',agar:'Agar',lc:'Liquid culture',shake:'Break and shake',fruit:'Fruiting initiated',pins:'Pins',harvest:'Harvest',contam:'Contamination',note:'Note',photo:'Photo'}});
-Object.assign(I18N.fr,{axMonth:'Mois',axYear:'Année',axCount:'Nombre de cultures',tStat:'Statistiques',statTip:'Analyse de vos cultures et récoltes.',period:'Dans le temps',total:'Totaux',months:'Mois',years:'Années',prevY:'Année précédente',nextY:'Année suivante',started:'Lancées',harvest:'Récolte',contaminated:'Contaminées',harvestPerM:'Récolte par mois',harvestPerY:'Récolte par an',startedPerM:'Cultures lancées par mois',startedPerY:'Cultures lancées par an',bySpecies:'Par espèce',bySub:'Par substrat (dernier transfert)',grows:'Cultures',avg:'Récolte moy.',contRate:'Taux de contamination',noStats:'Pas encore de données. Créez des cultures dans le journal et notez les récoltes : les statistiques apparaîtront ici.',noSpecies:'Sans espèce',none:'Sans substrat',noneInPeriod:'Rien sur cette période pour l’instant.',avgNote:'Récolte moy. : moyenne par culture ayant au moins une récolte. Les récoltes comptent le mois où elles ont été faites, les cultures lancées à leur date de début.',addT:'Ajouter',modeNew:'Nouvelle culture',modeCont:'Poursuivre une culture',transferTo:'Transféré sur',addEntryShort:'+ Entrée',newE:'Nouvelle entrée',editEt:'Modifier l’entrée',copyE:'Copier l’entrée',grow:'Culture',photosL:'Photos',addOn:d=>'+ Entrée le '+d,pickDay:'Touchez un jour pour voir ses entrées ou en ajouter une.',list:'Liste',cal:'Calendrier',allGrows:'Toutes les cultures',type:'Type d’entrée',addPhoto:'Photo',photos:'Voir la photo',today:'Aujourd’hui',prevM:'Mois précédent',nextM:'Mois suivant',noEvents:'Rien n’est noté ce jour-là.',photoDel:'Supprimer la photo',photoDelSure:'Vraiment supprimer ?',close:'Fermer',inclPhotos:'Inclure les photos (sauvegarde plus lourde)',imgFail:'Les photos ne peuvent pas être enregistrées durablement ici pour le moment.',imgBusy:'Traitement de la photo …',evt:{start:'Début',transfer:'Transféré',agar:'Gélose',lc:'Culture liquide',shake:'Secouer',fruit:'Fructification lancée',pins:'Primordia',harvest:'Récolte',contam:'Contamination',note:'Note',photo:'Photo'}});
+Object.assign(I18N.de,{axMonth:'Monat',axYear:'Jahr',axCount:'Anzahl Durchgänge',tStat:'Statistik',statTip:'Auswertung deiner Durchgänge und Ernten.',period:'Zeitraum',total:'Gesamt',months:'Monate',years:'Jahre',prevY:'Vorheriges Jahr',nextY:'Nächstes Jahr',started:'Angesetzt',harvest:'Ernte',contaminated:'Kontaminiert',harvestPerM:'Ernte pro Monat',harvestPerY:'Ernte pro Jahr',startedPerM:'Angesetzte Durchgänge pro Monat',startedPerY:'Angesetzte Durchgänge pro Jahr',bySpecies:'Nach Pilzart',bySub:'Nach Substrat (zuletzt umgesetzt auf)',grows:'Durchgänge',avg:'Ø Ernte',contRate:'Kontaminationsrate',noStats:'Noch keine Daten. Leg im Zuchttagebuch Durchgänge an und trag Ernten ein, dann erscheinen hier die Auswertungen.',noSpecies:'Ohne Pilzart',none:'Ohne Substrat',noneInPeriod:'In diesem Zeitraum gibt es noch nichts.',avgNote:'Ø Ernte: Durchschnitt pro Durchgang mit mindestens einer Ernte. Ernten zählen in dem Monat, in dem geerntet wurde, angesetzte Durchgänge nach Startdatum.',addT:'Eintragen',modeNew:'Neuer Durchgang',modeCont:'Durchgang weiterführen',transferTo:'Umgesetzt auf',addEntryShort:'+ Eintrag',newE:'Neuer Eintrag',editEt:'Eintrag bearbeiten',closeGrow:'Durchgang abschließen (fertig, taucht nicht mehr bei den aktiven auf)',actG:'Aktiv',finG:'Abgeschlossen',noFin:'Noch keine abgeschlossenen Durchgänge.',noAct:'Keine aktiven Durchgänge.',copyE:'Eintrag kopieren',grow:'Durchgang',photosL:'Fotos',addOn:d=>'+ Eintrag am '+d,pickDay:'Tippe auf einen Tag, um die Einträge zu sehen oder einen neuen hinzuzufügen.',list:'Liste',cal:'Kalender',allGrows:'Alle Durchgänge',type:'Art des Eintrags',addPhoto:'Foto',photos:'Foto ansehen',today:'Heute',prevM:'Vorheriger Monat',nextM:'Nächster Monat',noEvents:'An diesem Tag ist nichts eingetragen.',photoDel:'Foto löschen',photoDelSure:'Wirklich löschen?',close:'Schließen',inclPhotos:'Fotos einschließen (Backup wird größer)',imgFail:'Fotos können hier gerade nicht dauerhaft gespeichert werden.',imgBusy:'Foto wird verarbeitet …',evt:{start:'Start',transfer:'Umgesetzt',agar:'Agar',lc:'Flüssigkultur',shake:'Schütteln',fruit:'Fruchtung eingeleitet',pins:'Pins',harvest:'Ernte',contam:'Kontamination',note:'Notiz',photo:'Foto'}});
+Object.assign(I18N.en,{axMonth:'Month',axYear:'Year',axCount:'Number of grows',tStat:'Statistics',statTip:'Analysis of your grows and harvests.',period:'Over time',total:'Totals',months:'Months',years:'Years',prevY:'Previous year',nextY:'Next year',started:'Started',harvest:'Harvest',contaminated:'Contaminated',harvestPerM:'Harvest per month',harvestPerY:'Harvest per year',startedPerM:'Grows started per month',startedPerY:'Grows started per year',bySpecies:'By species',bySub:'By substrate (last transferred to)',grows:'Grows',avg:'Avg. harvest',contRate:'Contamination rate',noStats:'No data yet. Start grows in the grow log and record harvests, and your statistics will appear here.',noSpecies:'No species',none:'No substrate',noneInPeriod:'Nothing in this period yet.',avgNote:'Avg. harvest: average per grow with at least one harvest. Harvests count in the month they were picked; started grows count by start date.',addT:'Add',modeNew:'New grow',modeCont:'Continue a grow',transferTo:'Transferred to',addEntryShort:'+ Entry',newE:'New entry',editEt:'Edit entry',closeGrow:'Finish this grow (done, no longer listed as active)',actG:'Active',finG:'Finished',noFin:'No finished grows yet.',noAct:'No active grows.',copyE:'Copy entry',grow:'Grow',photosL:'Photos',addOn:d=>'+ Entry on '+d,pickDay:'Tap a day to see its entries or add a new one.',list:'List',cal:'Calendar',allGrows:'All grows',type:'Entry type',addPhoto:'Photo',photos:'View photo',today:'Today',prevM:'Previous month',nextM:'Next month',noEvents:'Nothing logged on this day.',photoDel:'Delete photo',photoDelSure:'Really delete?',close:'Close',inclPhotos:'Include photos (backup gets bigger)',imgFail:'Photos can’t be stored permanently here right now.',imgBusy:'Processing photo …',evt:{start:'Start',transfer:'Transferred',agar:'Agar',lc:'Liquid culture',shake:'Break and shake',fruit:'Fruiting initiated',pins:'Pins',harvest:'Harvest',contam:'Contamination',note:'Note',photo:'Photo'}});
+Object.assign(I18N.fr,{axMonth:'Mois',axYear:'Année',axCount:'Nombre de cultures',tStat:'Statistiques',statTip:'Analyse de vos cultures et récoltes.',period:'Dans le temps',total:'Totaux',months:'Mois',years:'Années',prevY:'Année précédente',nextY:'Année suivante',started:'Lancées',harvest:'Récolte',contaminated:'Contaminées',harvestPerM:'Récolte par mois',harvestPerY:'Récolte par an',startedPerM:'Cultures lancées par mois',startedPerY:'Cultures lancées par an',bySpecies:'Par espèce',bySub:'Par substrat (dernier transfert)',grows:'Cultures',avg:'Récolte moy.',contRate:'Taux de contamination',noStats:'Pas encore de données. Créez des cultures dans le journal et notez les récoltes : les statistiques apparaîtront ici.',noSpecies:'Sans espèce',none:'Sans substrat',noneInPeriod:'Rien sur cette période pour l’instant.',avgNote:'Récolte moy. : moyenne par culture ayant au moins une récolte. Les récoltes comptent le mois où elles ont été faites, les cultures lancées à leur date de début.',addT:'Ajouter',modeNew:'Nouvelle culture',modeCont:'Poursuivre une culture',transferTo:'Transféré sur',addEntryShort:'+ Entrée',newE:'Nouvelle entrée',editEt:'Modifier l’entrée',closeGrow:'Terminer cette culture (finie, n’apparaît plus parmi les actives)',actG:'Actives',finG:'Terminées',noFin:'Pas encore de cultures terminées.',noAct:'Aucune culture active.',copyE:'Copier l’entrée',grow:'Culture',photosL:'Photos',addOn:d=>'+ Entrée le '+d,pickDay:'Touchez un jour pour voir ses entrées ou en ajouter une.',list:'Liste',cal:'Calendrier',allGrows:'Toutes les cultures',type:'Type d’entrée',addPhoto:'Photo',photos:'Voir la photo',today:'Aujourd’hui',prevM:'Mois précédent',nextM:'Mois suivant',noEvents:'Rien n’est noté ce jour-là.',photoDel:'Supprimer la photo',photoDelSure:'Vraiment supprimer ?',close:'Fermer',inclPhotos:'Inclure les photos (sauvegarde plus lourde)',imgFail:'Les photos ne peuvent pas être enregistrées durablement ici pour le moment.',imgBusy:'Traitement de la photo …',evt:{start:'Début',transfer:'Transféré',agar:'Gélose',lc:'Culture liquide',shake:'Secouer',fruit:'Fructification lancée',pins:'Primordia',harvest:'Récolte',contam:'Contamination',note:'Note',photo:'Photo'}});
 Object.assign(I18N.de,{strain:'Stamm',dryW:'Trockengewicht Substrat (g)',dryPh:'für die biologische Effizienz',extraCost:'Weitere Kosten (€)',extraCostPh:'z. B. gekaufte Brut',pcs:'Stück',material:'Material',remove:'Entfernen',matUse:'Materialverbrauch',matHint:'Wird vom Vorrat abgezogen und als Kosten verbucht. Beim Wählen des Substrats werden passende Zutaten vorgeschlagen.',matNoStock:'Leg unter „Vorräte“ deine Materialien an, dann wird der Verbrauch hier abgezogen.',addMat:'+ Material',
  vorTip:'Deine Materialien mit Bestand und Preis. Der Verbrauch wird beim Ansetzen und Umsetzen abgezogen.',fromRecipes:'Aus Rezepten übernehmen',newStock:'+ Vorrat',noStock:'Noch keine Vorräte. Leg sie einzeln an oder übernimm die Zutaten aus deinen Rezepten.',items:'Materialien',lowShort:'Knapp',stockValue:'Vorratswert',noPrice:'Kein Preis',warnBelow:'Warnen ab',purchase:'Einkauf',newStockT:'Neuer Vorrat',editStockT:'Vorrat bearbeiten',inStock:'Bestand',pricePer:'Preis pro Einheit (€)',pricePh:'z. B. 2,50 pro kg',stockDeleted:'Vorrat gelöscht',purchaseT:'Einkauf',purchaseHint:'Die Menge wird zum Bestand addiert. Mit Gesamtpreis wird auch der Preis pro Einheit aktualisiert.',totalPrice:'Gesamtpreis (€, optional)',fromRecipesDone:n=>n+' Materialien übernommen. Trag noch Bestand und Preis ein.',
  stmTip:'Deine Stämme und Kulturen. Verknüpfe Durchgänge mit einem Stamm, um zu sehen, welcher am besten läuft.',newStrain:'+ Stamm',noStrains:'Noch keine Stämme. Leg deine Stämme an, z. B. mit Händler und Generation.',archived:'Archiviert',beShort:'Ø BE',source:'Herkunft',received:'Erhalten am',generation:'Generation',cultures:'Kulturen',newGrowStrain:'+ Durchgang mit diesem Stamm',newStrainT:'Neuer Stamm',editStrainT:'Stamm bearbeiten',strainName:'Name des Stamms',strainPh:'z. B. Shiitake WR46',sourcePh:'z. B. Händler, Tausch, eigener Klon',genPh:'z. B. G1, Agar-Transfer 3',culturesPh:'z. B. 2 Agarplatten, 1 LC-Spritze im Kühlschrank',active:'Aktiv',strainDeleted:'Stamm gelöscht',
@@ -733,7 +733,7 @@ const ico=(k,cls='')=>`<svg class="ic ic-${k} ${cls}" viewBox="0 0 24 24" aria-h
 const evType=e=>e.type||(num(e.g)?'harvest':'note');
 const evL=k=>L().evt[k];
 
-let tagView='cal';try{tagView=localStorage.getItem(K+'.tv2')||'cal'}catch(e){}
+let tagFin=false;let tagView='cal';try{tagView=localStorage.getItem(K+'.tv2')||'cal'}catch(e){}
 let openG=new Set();try{openG=new Set(JSON.parse(localStorage.getItem(K+'.openG')||'[]'))}catch(e){}
 const saveOG=()=>{try{localStorage.setItem(K+'.openG',JSON.stringify([...openG]));localStorage.setItem(K+'.tv2',tagView)}catch(e){}};
 let calY,calMo,calSel=today(),calG='';{const d=new Date();calY=d.getFullYear();calMo=d.getMonth()}
@@ -747,7 +747,11 @@ function vTag(q){
  if(!D.grows.length)return h+`<div class="box"><p>${t('emptyGrow')}</p><button class="btn" data-act="newG">${t('firstGrow')}</button></div>`;
  if(!list.length)return h+`<p class="empty">${t('nothing')}</p>`;
  if(tagView==='cal')return h+vCal(list);
- return h+`<div class="acc">${list.map(g=>{
+ const nF=list.filter(isDone).length,nA=list.length-nF;
+ const fseg=q?'':`<div class="seg wide finseg" role="group"><button type="button" data-act="tfin" data-v="0" aria-pressed="${!tagFin}">${t('actG')} (${nA})</button><button type="button" data-act="tfin" data-v="1" aria-pressed="${tagFin}">${t('finG')} (${nF})</button></div>`;
+ const shown=q?list:list.filter(g=>isDone(g)===tagFin);
+ if(!shown.length)return h+fseg+`<p class="empty">${tagFin?t('noFin'):t('noAct')}</p>`;
+ return h+fseg+`<div class="acc">${shown.map(g=>{
   const tot=g.events.reduce((s,e)=>s+(num(e.g)||0),0),d=days(g.start),open=q?true:openG.has(g.id);
   const evs=[...g.events].sort((a,b)=>(b.d||'').localeCompare(a.d||''));
   return `<section class="cat${open?' open':''}"><button class="cbtn" data-act="gT" data-id="${g.id}" aria-expanded="${open}" aria-controls="gp-${g.id}"><span><span class="cn">${esc(gName(g))}</span><span class="gsub"><span class="chip ${esc(g.status)}">${esc(stL(g.status))}</span>${g.start?`<span>${t('start')} ${dfmt(g.start)}${d!=null&&d>=0?` · ${t('day')} ${d}`:''}</span>`:''}${tot?`<span>${esc(fmt(tot))} g</span>`:''}</span></span><span></span>${chev}</button>
@@ -757,7 +761,7 @@ function vTag(q){
   ${(g.mat||[]).length?`<p class="note">${t('matUse')}: ${g.mat.map(m=>{const it=D.stock.find(x=>x.id===m.item);return esc(`${fmt(m.amt)} ${uL(it?.unit||'')} ${tr(it?.name||'?')}`)+(m.cost?` (${money(m.cost)})`:'')}).join(', ')}</p>`:''}
   ${g.notes?`<p class="steps">${br(g.notes)}</p>`:''}
   ${evs.length?`<ul class="ev">${evs.map(e=>{const ty=evType(e);return `<li><time>${dfmt(e.d)}</time><span>${ico(ty)} ${evHtml(e)}</span><span class="ebs"><button class="eb" data-act="copyE" data-id="${g.id}" data-e="${e.id}" aria-label="${t('copyE')}" title="${t('copyE')}">${ico('copy')}</button><button class="eb" data-act="editE" data-id="${g.id}" data-e="${e.id}" aria-label="${t('editEt')}">${ico('edit')}</button></span></li>`}).join('')}</ul>`:''}
-  <div class="row gact"><button class="btn" data-act="newE" data-gid="${g.id}">${t('addEntryShort')}</button><button class="btn alt" data-act="editG" data-id="${g.id}">${t('editGt')}</button><button class="btn alt" data-act="labelG" data-id="${g.id}">${t('label')}</button></div>
+  <div class="row gact">${isDone(g)?'':`<button class="btn" data-act="newE" data-gid="${g.id}">${t('addEntryShort')}</button>`}<button class="btn alt" data-act="editG" data-id="${g.id}">${t('editGt')}</button><button class="btn alt" data-act="labelG" data-id="${g.id}">${t('label')}</button></div>
   </article></div></section>`}).join('')}</div>`;
 }
 
@@ -1155,7 +1159,7 @@ function growPreview(){
 }
 function growSave(g){
  if(matMiss('gMats'))return false;
- const o={name:baseName(val('gS'),val('gR'))||g?.name||'',sp:val('gS'),strain:val('gStr'),start:val('gD'),recipe:val('gR'),status:val('gT'),notes:val('gO'),dry:num(val('gDry')),cost:num(val('gCost'))};
+ const o={name:baseName(val('gS'),val('gR'))||g?.name||'',sp:val('gS'),strain:val('gStr'),start:val('gD'),recipe:val('gR'),status:val('gT'),stBase:['Angeimpft','Durchwachsen'].includes(val('gT'))?val('gT'):(g?.stBase||''),notes:val('gO'),dry:num(val('gDry')),cost:num(val('gCost'))};
  if(!g){const id=uid(),mats=applyMats(readMats('gMats'),o.start).map(m=>({...m,ev:'grow'}));D.grows.push({id,events:[],mat:mats,...o});openG.add(id);saveOG()}else{const og=matsOf(g,null);og.forEach(m=>{if(!m.ev)m.ev='grow'});Object.assign(g,o);syncMats(g,g,null,'gMats',o.start||today())}
 }
 function editG(g){
@@ -1165,16 +1169,27 @@ function editG(g){
 
 /* Entries */
 let dImgs=[];
+const DONE=['Abgeschlossen','Kontaminiert'],isDone=g=>DONE.includes(g.status);
+function recomputeStatus(g,reopen){
+ if(g.status==='Abgeschlossen'&&!reopen)return;
+ let st=g.stBase||'Angeimpft';
+ if(!g.stBase&&['Angeimpft','Durchwachsen'].includes(g.status))st=g.status;
+ for(const e of [...g.events].sort((a,b)=>(a.d||'').localeCompare(b.d||''))){const ty=evType(e);
+  if(st==='Kontaminiert')break;
+  if(ty==='contam')st='Kontaminiert';else if(ty==='harvest')st='Geerntet';else if((ty==='pins'||ty==='fruit')&&st!=='Geerntet')st='Fruchtet'}
+ g.status=st;
+}
 function applyStatus(g,ty){const ns={harvest:'Geerntet',contam:'Kontaminiert',pins:'Fruchtet',fruit:'Fruchtet'}[ty];if(ns&&!['Abgeschlossen','Kontaminiert'].includes(g.status)&&!(ns==='Fruchtet'&&g.status==='Geerntet'))g.status=ns}
 function entryFields(e,gid,date,cp){
  const ty0=e?evType(e):'note';dImgs=cp?[]:[...(e?.imgs||[])];
- const gl=[...D.grows].sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(g=>[g.id,gName(g)]);
+ const gl=[...D.grows].filter(g=>!isDone(g)||g.id===gid).sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(g=>[g.id,gName(g)]);
  const pre=gid||(D.grows.length===1?D.grows[0].id:'');const g0=byId(D.grows,pre);
  return sel('eG',t('grow'),[['','—'],...gl],pre)+
   `<div class="f"><span class="lbl">${t('type')}</span><div class="chips">${EVT.map(k=>`<label class="tchip"><input type="radio" name="ety" value="${k}" ${k===ty0?'checked':''}>${ico(k)}<span>${evL(k)}</span></label>`).join('')}</div></div>`+
   `<div id="subWrap" ${ty0==='transfer'?'':'hidden'}>${sel('eSub',t('transferTo'),[['','—'],...subOpts(e?.sub)],e?.sub||'')}${fld('eDry',t('dryW'),g0?.dry?fmt(g0.dry):'','text',`inputmode="decimal" placeholder="${esc(t('dryPh'))}"`)}${matBlock('eMats',e&&!cp?matsOf(byId(D.grows,gid),e):[])}</div>`+
   fld('eD',t('date'),e?.d||date||today(),'date')+
   fld('eGr',t('harvestA'),e?.g==null||e.g===''?'':fmt(num(e.g)),'text','inputmode="decimal"')+
+  `<label class="chk" id="closeW" ${ty0==='harvest'?'':'hidden'}><input type="checkbox" id="eClose" ${!cp&&g0?.status==='Abgeschlossen'?'checked':''}> ${t('closeGrow')}</label>`+
   area('eT',t('entryA'),e?.t&&e.t!=='Ernte'?tr(e.t):'',2,t('entryPh'))+
   `<div class="f"><span class="lbl">${t('photosL')}</span><div id="eImgs">${thumbs(dImgs,'dlg')}</div><label class="btn alt photo">${ico('photo')}<span>${t('addPhoto')}</span><input type="file" accept="image/*" multiple id="ePf" class="vh"></label></div>`;
 }
@@ -1190,9 +1205,12 @@ function entrySave(e,g0){
  const nid=e?e.id:uid();
  if(ty==='transfer'){const dw=num(val('eDry'));if(dw)g2.dry=dw;syncMats(e?g0:null,g2,{id:nid},'eMats',o.d)}
  else if(e)syncMats(g0,g0,{id:nid},'noMats',o.d);
- if(!e){g2.events.push({id:nid,...o});applyStatus(g2,ty)}
- else{if(ty!==ty0)applyStatus(g2,ty);Object.assign(e,o);if(g2!==g0){g0.events=g0.events.filter(x=>x!==e);g2.events.push(e)}}
- openG.add(gid2);saveOG();
+ if(!e)g2.events.push({id:nid,...o});
+ else{Object.assign(e,o);if(g2!==g0){g0.events=g0.events.filter(x=>x!==e);g2.events.push(e);recomputeStatus(g0)}}
+ const cl=$('eClose');
+ if(ty==='harvest'&&cl?.checked)g2.status='Abgeschlossen';
+ else recomputeStatus(g2,ty==='harvest'&&cl&&!cl.checked&&g2.status==='Abgeschlossen');
+ if(!isDone(g2)){openG.add(gid2);saveOG()}
 }
 function copyE(gid,eid){
  const g0=byId(D.grows,gid),e=g0?.events.find(x=>x.id===eid);if(!e)return;
@@ -1202,7 +1220,7 @@ function copyE(gid,eid){
 }
 function editE(gid,eid){
  const g0=byId(D.grows,gid),e=g0?.events.find(x=>x.id===eid);if(!e)return;
- openDlg(t('editEt'),entryFields(e,gid),()=>entrySave(e,g0),()=>{g0.events=g0.events.filter(x=>x!==e);return t('entryDeleted')});
+ openDlg(t('editEt'),entryFields(e,gid),()=>entrySave(e,g0),()=>{g0.events=g0.events.filter(x=>x!==e);recomputeStatus(g0);return t('entryDeleted')});
  fillImgs(dlg);
 }
 /* One dialog for both: start a new grow or continue one */
@@ -1226,7 +1244,7 @@ dlg.addEventListener('click',ev=>{
 });
 dlg.addEventListener('change',async ev=>{
  const tg=ev.target;
- if(tg.name==='ety'){const w=$('subWrap');if(w)w.hidden=tg.value!=='transfer';return}
+ if(tg.name==='ety'){const w=$('subWrap');if(w)w.hidden=tg.value!=='transfer';const c=$('closeW');if(c)c.hidden=tg.value!=='harvest';return}
  if(tg.id==='gR'&&$('gMats'))prefillMats('gMats',tg.value);
  if(tg.id==='eSub'&&$('eMats'))prefillMats('eMats',tg.value);
  if(tg.id==='eG'&&$('eDry')){const g=byId(D.grows,tg.value);$('eDry').value=g?.dry?fmt(g.dry):''}
@@ -1288,6 +1306,7 @@ view.addEventListener('click',async e=>{
  else if(a==='stg'){stGran=tg.dataset.v;saveSt();render()}
  else if(a==='stY'){stY+=+tg.dataset.s;render()}
  else if(a==='editE'){editE(id,tg.dataset.e)}
+ else if(a==='tfin'){tagFin=tg.dataset.v==='1';render()}
  else if(a==='copyE'){copyE(id,tg.dataset.e)}
  else if(a==='newE'){addDlg('cont',tg.dataset.d||today(),tg.dataset.gid||calG||null)}
  else if(a==='pendDel'){const g=id;pend[g]=(pend[g]||[]).filter(x=>x!==tg.dataset.imgId);IMGDB.del(tg.dataset.imgId);$('pp-'+g).innerHTML=thumbs(pend[g],g);fillImgs($('pp-'+g))}
@@ -1298,11 +1317,10 @@ view.addEventListener('click',async e=>{
   if(gr&&ty==='note')ty='harvest';
   g.events.push({id:uid(),d:val('ed-'+id)||today(),type:ty,t:tx,g:gr,imgs:pi});
   delete pend[id];
-  const ns={harvest:'Geerntet',contam:'Kontaminiert',pins:'Fruchtet',fruit:'Fruchtet'}[ty];
-  if(ns&&!(['Abgeschlossen','Kontaminiert'].includes(g.status))&&!(ns==='Fruchtet'&&g.status==='Geerntet'))g.status=ns;
+  recomputeStatus(g);
   save();render();
  }
- else if(a==='delE'){const g=byId(D.grows,id);snap();g.events=g.events.filter(x=>x.id!==tg.dataset.e);save();render();toast(t('entryDeleted'))}
+ else if(a==='delE'){const g=byId(D.grows,id);snap();g.events=g.events.filter(x=>x.id!==tg.dataset.e);recomputeStatus(g);save();render();toast(t('entryDeleted'))}
  else if(a==='copy'||a==='saveF'){
   let B=D;
   if($('inclP')?.checked){const ims={};for(const g of D.grows)for(const e of g.events)for(const i of e.imgs||[]){try{const r=await IMGDB.get(i);if(r)ims[i]=r}catch(err){}}if(Object.keys(ims).length)B={...D,images:ims}}
