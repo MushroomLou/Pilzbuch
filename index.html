@@ -165,7 +165,7 @@ textarea{width:100%;font-size:16px;padding:10px;border:1px solid var(--line);bor
 .tchip:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 .ev .ic,.legend .ic,.dic .ic,.dayd .ic{stroke:var(--c)}
-.ic-start{--c:light-dark(#2a5f9e,#79a8e0)}.ic-transfer{--c:light-dark(#8a5214,#d6a35a)}.ic-pins{--c:light-dark(#4f7a12,#9cc45a)}.ic-harvest{--c:var(--acc)}.ic-contam{--c:var(--warn)}.ic-note{--c:var(--mute)}.ic-agar{--c:light-dark(#2d7d9a,#7cc4dc)}.ic-lc{--c:light-dark(#a87400,#e0b84a)}.ic-shake{--c:light-dark(#a33b74,#e07ab0)}.ic-fruit{--c:light-dark(#6a3f9a,#b08ae0)}.ic-copy{--c:var(--mute)}.ebs{display:flex;gap:0}.ic-photo{--c:light-dark(#0e6f73,#5cc0c0)}
+.ic-start{--c:light-dark(#2a5f9e,#79a8e0)}.ic-transfer{--c:light-dark(#8a5214,#d6a35a)}.ic-pins{--c:light-dark(#4f7a12,#9cc45a)}.ic-harvest{--c:var(--acc)}.ic-contam{--c:var(--warn)}.ic-note{--c:var(--mute)}.ma.miss{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)}.ic-agar{--c:light-dark(#2d7d9a,#7cc4dc)}.ic-lc{--c:light-dark(#a87400,#e0b84a)}.ic-shake{--c:light-dark(#a33b74,#e07ab0)}.ic-fruit{--c:light-dark(#6a3f9a,#b08ae0)}.ic-copy{--c:var(--mute)}.ebs{display:flex;gap:0}.ic-photo{--c:light-dark(#0e6f73,#5cc0c0)}
 .evl{font-weight:600}
 .eb{background:none;border:0;color:var(--mute);width:40px;height:40px;display:grid;place-items:center;border-radius:8px}
 .eb .ic{stroke:currentColor}
@@ -619,7 +619,7 @@ const migrate=()=>{
 
 let ok=true,D;
 try{const s=localStorage.getItem(K);D=s?JSON.parse(s):seed()}catch(e){ok=false;D=seed()}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){ok=false}};
+const save=()=>{try{window.__pbSync&&window.__pbSync()}catch(e){}try{localStorage.setItem(K,JSON.stringify(D))}catch(e){ok=false}};
 migrate();save();
 
 const hot=window.claude?.hot;
@@ -905,14 +905,18 @@ async function copyText(s,btn){const o=btn?.textContent;try{await navigator.clip
 const UNITS=['g','kg','ml','l','Stück'];
 const uL=u=>u==='Stück'?t('pcs'):u;
 function conv(a,from,to){if(a==null)return null;if(from===to)return a;const f={g:['kg',.001],kg:['g',1000],ml:['l',.001],l:['ml',1000]}[from];return f&&f[0]===to?a*f[1]:null}
-const stockFor=name=>{const n=(name||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/,.*$/,'').trim();return n&&D.stock.find(s=>{const sn=s.name.toLowerCase().replace(/\(.*?\)/g,'').trim();return sn===n||(s.keys||[]).some(k=>k.toLowerCase()===(name||'').toLowerCase())})};
+const mNorm=x=>(x||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/,.*$/,'').replace(/\s+/g,' ').trim();
+const stockFor=name=>{const n=mNorm(name);if(!n)return null;const raw=(name||'').toLowerCase();
+ return D.stock.find(s=>mNorm(s.name)===n||(s.keys||[]).some(k=>k.toLowerCase()===raw))||D.stock.find(s=>{const sn=mNorm(s.name);if(!sn)return false;const[a,b]=sn.length<n.length?[sn,n]:[n,sn];return a.length>=4&&b.includes(a)})||null};
 function mrow(m){return `<div class="mrow"><select class="mi" aria-label="${t('material')}"><option value="">—</option>${D.stock.map(s=>`<option value="${s.id}"${s.id===m.item?' selected':''}>${esc(tr(s.name))}</option>`).join('')}</select><input class="ma" inputmode="decimal" aria-label="${t('amount')}" placeholder="${t('amount')}" value="${m.amt!=null?esc(fmt(m.amt)):''}"><span class="mu">${esc(uL(D.stock.find(s=>s.id===m.item)?.unit||''))}</span><button type="button" data-act="rmM" aria-label="${t('remove')}">×</button></div>`}
 function matBlock(id){return `<div class="f"><span class="lbl">${t('matUse')}</span><p class="note">${D.stock.length?t('matHint'):t('matNoStock')}</p><div id="${id}"></div>${D.stock.length?`<button type="button" class="lnk" data-act="addM" data-box="${id}">${t('addMat')}</button>`:''}</div>`}
 function prefillMats(box,rid){
  const r=D.recipes.find(x=>x.id===rid),el=$(box);if(!el||!r)return;
  const rows=r.ings.map(i=>{const s=stockFor(i.n);if(!s)return null;return{item:s.id,amt:conv(i.a,i.u,s.unit)}}).filter(Boolean);
+ const ts=stockFor(r.title);if(ts&&!rows.some(x=>x.item===ts.id))rows.unshift({item:ts.id,amt:null});
  el.innerHTML=rows.map(mrow).join('');
 }
+const matMiss=box=>{const r=[...($(box)?.querySelectorAll('.mrow')||[])].find(x=>x.querySelector('.mi').value&&!(num(x.querySelector('.ma').value)>0));if(r){const i=r.querySelector('.ma');i.classList.add('miss');i.focus();return true}return false};
 const readMats=box=>[...($(box)?.querySelectorAll('.mrow')||[])].map(x=>({item:x.querySelector('.mi').value,amt:num(x.querySelector('.ma').value)})).filter(m=>m.item&&m.amt>0);
 function applyMats(ms,d){return ms.map(m=>{const s=D.stock.find(x=>x.id===m.item);if(!s)return null;s.qty=(num(s.qty)||0)-m.amt;return{id:uid(),item:m.item,amt:m.amt,cost:m.amt*(num(s.price)||0),d}}).filter(Boolean)}
 const lowStock=()=>D.stock.filter(s=>num(s.min)>0&&(num(s.qty)||0)<=num(s.min));
@@ -920,7 +924,7 @@ const lowStock=()=>D.stock.filter(s=>num(s.min)>0&&(num(s.qty)||0)<=num(s.min));
 function vVor(q){
  const list=D.stock.filter(s=>match(s,q)).sort((a,b)=>a.name.localeCompare(b.name));
  const low=lowStock(),value=D.stock.reduce((a,s)=>a+Math.max(0,num(s.qty)||0)*(num(s.price)||0),0);
- let h=`<div class="bar"><p>${t('vorTip')}</p><div class="row">${D.recipes.length?`<button class="btn alt" data-act="stockFromR">${t('fromRecipes')}</button>`:''}<button class="btn" data-act="newStock">${t('newStock')}</button></div></div>`;
+ let h=`<div class="bar"><p>${t('vorTip')}</p><div class="row"><button class="btn" data-act="newStock">${t('newStock')}</button></div></div>`;
  if(!D.stock.length)return h+`<div class="box"><p>${t('noStock')}</p></div>`;
  h+=`<div class="tiles"><div><span>${t('items')}</span><b>${nf(D.stock.length)}</b></div><div><span>${t('lowShort')}</span><b class="${low.length?'warnc':''}">${nf(low.length)}</b></div><div><span>${t('stockValue')}</span><b>${money(value)}</b></div></div>`;
  if(!list.length)return h+`<p class="empty">${t('nothing')}</p>`;
@@ -938,18 +942,21 @@ function editStock(s){
   fld('kP',t('pricePer'),s.price!==''&&s.price!=null?fmt(num(s.price)):'','text',`inputmode="decimal" placeholder="${esc(t('pricePh'))}"`),
   ()=>{const o={name:keep(s.name,val('kN'))||t('noName'),unit:val('kU'),qty:num(val('kQ'))||0,min:num(val('kM')),price:num(val('kP'))};
    if(isNew)D.stock.push({id:uid(),keys:[],...o});else Object.assign(s,o)},
-  isNew?null:()=>{D.stock=D.stock.filter(x=>x!==s);return t('stockDeleted')});
+  isNew?null:()=>{D.stock=D.stock.filter(x=>x!==s);D.stockSkip=D.stockSkip||[];D.stockSkip.push(mNorm(s.name));return t('stockDeleted')});
 }
 function buyStock(s){
  openDlg(t('purchaseT')+': '+tr(s.name),
   `<p class="note">${t('purchaseHint')}</p>`+fld('bA',`${t('amount')} (${uL(s.unit)})`,'','text','inputmode="decimal"')+fld('bP',t('totalPrice'),'','text','inputmode="decimal"'),
   ()=>{const a=num(val('bA')),p=num(val('bP'));if(!a){$('bA').focus();return false}s.qty=(num(s.qty)||0)+a;if(p)s.price=p/a},null);
 }
-function stockFromRecipes(){
- let n=0;for(const r of D.recipes)for(const i of r.ings){if(!i.n||/^wasser/i.test(i.n)||stockFor(i.n))continue;
-  const unit={g:'kg',kg:'kg',ml:'l',l:'l'}[i.u]||'kg';D.stock.push({id:uid(),name:i.n.replace(/\s*\((Gewicht)\)/,''),keys:[i.n],unit,qty:0,min:'',price:''});n++}
- save();render();toast(t('fromRecipesDone',n));
+function syncStock(){
+ D.stockSkip=D.stockSkip||[];let n=0;
+ const add=(name,u)=>{const nm=(name||'').replace(/\s*\((Gewicht|weight)\)/i,'').trim();if(!nm||/^wasser|^water/i.test(nm)||stockFor(name)||stockFor(nm)||D.stockSkip.includes(mNorm(nm)))return;
+  D.stock.push({id:uid(),name:nm,keys:[name],unit:{g:'kg',kg:'kg',ml:'l',l:'l'}[u]||'kg',qty:0,min:'',price:''});n++};
+ for(const r of D.recipes){if(!(r.ings||[]).length)add(r.title,'kg');else for(const i of r.ings)add(i.n,i.u)}
+ return n;
 }
+window.__pbSync=syncStock;syncStock();save();
 
 /* ---------- Strains ---------- */
 let openT=new Set();try{openT=new Set(JSON.parse(localStorage.getItem(K+'.openT')||'[]'))}catch(e){}
@@ -1122,6 +1129,7 @@ function growPreview(){
  $('gS').addEventListener('change',()=>{const cur=val('gStr');$('gStrW').innerHTML=sel('gStr',t('strain'),[['','—'],...strOpts(val('gS'),cur)],cur)});
 }
 function growSave(g){
+ if(matMiss('gMats'))return false;
  const o={name:baseName(val('gS'),val('gR'))||g?.name||'',sp:val('gS'),strain:val('gStr'),start:val('gD'),recipe:val('gR'),status:val('gT'),notes:val('gO'),dry:num(val('gDry')),cost:num(val('gCost'))};
  if(!g){const id=uid(),mats=applyMats(readMats('gMats'),o.start);D.grows.push({id,events:[],mat:mats,...o});openG.add(id);saveOG()}else{Object.assign(g,o);const nm=applyMats(readMats('gMats'),o.start||today());if(nm.length)g.mat=(g.mat||[]).concat(nm)}
 }
@@ -1147,6 +1155,7 @@ function entryFields(e,gid,date,cp){
 }
 function entrySave(e,g0){
  const gid2=val('eG');if(!gid2){$('eG').focus();return false}
+ if(dlg.querySelector('input[name=ety]:checked')?.value==='transfer'&&matMiss('eMats'))return false;
  const ty0=e?evType(e):null;
  let ty=dlg.querySelector('input[name=ety]:checked')?.value||'note';const gr=num(val('eGr')),tx=val('eT');
  if(gr&&ty==='note')ty='harvest';
@@ -1245,7 +1254,6 @@ view.addEventListener('click',async e=>{
  else if(a==='newGStr')addDlg('new',today(),null,id);
  else if(a==='newStock')editStock();else if(a==='editStock')editStock(D.stock.find(x=>x.id===id));
  else if(a==='buyStock')buyStock(D.stock.find(x=>x.id===id));
- else if(a==='stockFromR')stockFromRecipes();
  else if(a==='labelG')showLabels([byId(D.grows,id)]);
  else if(a==='labelsAll')showLabels(D.grows.filter(g=>!['Abgeschlossen','Kontaminiert'].includes(g.status)).sort((a,b)=>(a.start||'').localeCompare(b.start||'')));
  else if(a==='stv'){stView=tg.dataset.v;saveSt();render()}
